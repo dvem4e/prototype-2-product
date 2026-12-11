@@ -53,7 +53,7 @@ In Claude Code, use the same prompt with `/p2p init`.
 3. **Choose and refine.** Try “I choose the timeline. Make the estimated arrival time more prominent.”
 4. **Approve and plan.** Try “I approve this version. Prepare a Markdown integration plan.” When you're ready to make changes in the project, say “Implement the approved plan.”
 
-Download the [standalone HTML demo](examples/order-tracking.html) and open it in your browser. You can change the delivery state and select a variant. The demo uses sample data and has a Bulgarian interface.
+Download the [standalone HTML demo](examples/order-tracking.html) and open it in your browser. You can change the delivery state and select a variant. The demo uses sample data.
 
 <img src="examples/order-tracking-delay.png" width="360" alt="Mobile status-first variant showing a delayed delivery and an updated arrival time">
 

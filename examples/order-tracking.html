@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="bg">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Проследяване на поръчка · P2P</title>
+  <title>Order tracking · P2P</title>
   <style>
     :root {
       color-scheme: light;
@@ -145,82 +145,82 @@
   <main>
     <header>
       <p class="wordmark">Prototype to Product</p>
-      <p class="demo-note">Интерактивен пример с тестови данни</p>
+      <p class="demo-note">Interactive demo with sample data</p>
     </header>
 
     <section class="intro" aria-labelledby="demo-title">
       <div>
-        <h1 id="demo-title">Проследяване на поръчка</h1>
-        <p>Сравни три начина да покажеш една и съща поръчка. Смени състоянието и избери кой вариант да доработиш.</p>
+        <h1 id="demo-title">Order tracking</h1>
+        <p>Compare three layouts for the same order. Switch delivery states and choose a layout to refine.</p>
       </div>
       <fieldset>
-        <legend>Състояние на доставката</legend>
+        <legend>Delivery state</legend>
         <div class="scenario">
-          <button type="button" data-scenario="on-time" aria-pressed="true">Навреме</button>
-          <button type="button" data-scenario="delayed" aria-pressed="false">Забавена</button>
+          <button type="button" data-scenario="on-time" aria-pressed="true">On time</button>
+          <button type="button" data-scenario="delayed" aria-pressed="false">Delayed</button>
         </div>
       </fieldset>
     </section>
 
-    <section class="variants" aria-label="Варианти за проследяване">
+    <section class="variants" aria-label="Order-tracking variants">
       <article class="variant">
         <div class="variant-title">
-          <h2>Статус на фокус</h2>
-          <p>Започва с текущия статус.</p>
+          <h2>Status first</h2>
+          <p>Leads with the current status.</p>
         </div>
         <div class="order">
-          <p class="order-number">Поръчка <strong data-order>#1042</strong></p>
-          <p class="spotlight" data-status>На път</p>
-          <p class="estimate">Очаквана доставка <strong data-eta>18:40–19:00</strong></p>
-          <ol class="stops compact" aria-label="Стъпки на доставката">
-            <li>Приета</li>
-            <li aria-current="step">В доставка</li>
-            <li>Доставена</li>
+          <p class="order-number">Order <strong data-order>#1042</strong></p>
+          <p class="spotlight" data-status>On the way</p>
+          <p class="estimate">Estimated arrival <strong data-eta>18:40–19:00</strong></p>
+          <ol class="stops compact" aria-label="Delivery steps">
+            <li>Accepted</li>
+            <li aria-current="step">In transit</li>
+            <li>Delivered</li>
           </ol>
-          <p class="alert" data-delay hidden>Доставката се бави. Показваме обновения час.</p>
+          <p class="alert" data-delay hidden>Delivery is running late. The estimate has been updated.</p>
         </div>
-        <footer><button type="button" data-choice="Статус на фокус" aria-pressed="false">Избери Статус на фокус</button></footer>
+        <footer><button type="button" data-choice="Status first" aria-pressed="false">Choose Status first</button></footer>
       </article>
 
       <article class="variant">
         <div class="variant-title">
-          <h2>Хронология</h2>
-          <p>Започва с историята на доставката.</p>
+          <h2>Timeline</h2>
+          <p>Leads with the delivery timeline.</p>
         </div>
         <div class="order">
-          <p class="order-number">Поръчка <strong data-order>#1042</strong></p>
-          <ol class="stops timeline" aria-label="Стъпки на доставката">
-            <li><span class="history">17:50</span> Приета</li>
-            <li aria-current="step" data-status>На път</li>
-            <li>Доставена</li>
+          <p class="order-number">Order <strong data-order>#1042</strong></p>
+          <ol class="stops timeline" aria-label="Delivery steps">
+            <li><span class="history">17:50</span> Accepted</li>
+            <li aria-current="step" data-status>On the way</li>
+            <li>Delivered</li>
           </ol>
-          <p class="estimate">Очаквана доставка <strong data-eta>18:40–19:00</strong></p>
-          <p class="alert" data-delay hidden>Доставката се бави. Показваме обновения час.</p>
+          <p class="estimate">Estimated arrival <strong data-eta>18:40–19:00</strong></p>
+          <p class="alert" data-delay hidden>Delivery is running late. The estimate has been updated.</p>
         </div>
-        <footer><button type="button" data-choice="Хронология" aria-pressed="false">Избери Хронология</button></footer>
+        <footer><button type="button" data-choice="Timeline" aria-pressed="false">Choose Timeline</button></footer>
       </article>
 
       <article class="variant">
         <div class="variant-title">
-          <h2>Следваща стъпка</h2>
-          <p>Започва с указание към клиента.</p>
+          <h2>Next step</h2>
+          <p>Leads with what the customer should do next.</p>
         </div>
         <div class="order">
-          <p class="order-number">Поръчка <strong data-order>#1042</strong> · <strong data-status>На път</strong></p>
+          <p class="order-number">Order <strong data-order>#1042</strong> · <strong data-status>On the way</strong></p>
           <div class="handoff">
-            <h3>Очаквай обаждане</h3>
-            <p>Куриерът ще се свърже с теб при пристигане.</p>
+            <h3>Watch for a call</h3>
+            <p>The driver will call when they arrive.</p>
           </div>
-          <p class="estimate">Очаквана доставка <strong data-eta>18:40–19:00</strong></p>
-          <p class="alert" data-delay hidden>Доставката се бави. Показваме обновения час.</p>
+          <p class="estimate">Estimated arrival <strong data-eta>18:40–19:00</strong></p>
+          <p class="alert" data-delay hidden>Delivery is running late. The estimate has been updated.</p>
         </div>
-        <footer><button type="button" data-choice="Следваща стъпка" aria-pressed="false">Избери Следваща стъпка</button></footer>
+        <footer><button type="button" data-choice="Next step" aria-pressed="false">Choose Next step</button></footer>
       </article>
     </section>
 
     <section class="next" aria-labelledby="next-heading">
-      <h2 id="next-heading">Продължи в P2P</h2>
-      <p id="next-message" role="status">Избери вариант, за да получиш примерна команда за доработка.</p>
+      <h2 id="next-heading">Continue in P2P</h2>
+      <p id="next-message" role="status">Choose a layout to get a suggested refinement prompt.</p>
     </section>
   </main>
 
@@ -238,7 +238,7 @@
         for (const control of scenarioButtons) {
           control.setAttribute('aria-pressed', control === button);
         }
-        for (const label of statusLabels) label.textContent = delayed ? 'Забавена' : 'На път';
+        for (const label of statusLabels) label.textContent = delayed ? 'Delayed' : 'On the way';
         for (const estimate of estimates) estimate.textContent = delayed ? '19:25–19:45' : '18:40–19:00';
         for (const notice of notices) notice.hidden = !delayed;
       });
@@ -249,7 +249,7 @@
         for (const control of choiceButtons) {
           control.setAttribute('aria-pressed', control === button);
         }
-        nextMessage.textContent = `Доработи варианта „${button.dataset.choice}“. Покажи прогнозния час по-видимо.`;
+        nextMessage.textContent = `Refine the “${button.dataset.choice}” variant. Make the estimated arrival time more prominent.`;
       });
     }
   </script>
