@@ -1,12 +1,12 @@
 # P2P · Prototype to Product
 
-**Сравни няколко интерактивни варианта на един и същ екран и доведи избрания до реализация.** P2P е умение за Codex и Claude Code. То води задачата от кратък въпросник през избор и доработка на прототип, интеграционен план и реализация след изрично разрешение.
+**Compare interactive prototypes for the same screen and turn the chosen design into a working feature.** P2P is a skill for Codex and Claude Code. It guides you from a short brief through prototype selection, refinement, and integration planning. Implementation starts after you explicitly approve it.
 
-![Три варианта за проследяване на една поръчка с общи данни и превключвател за забавена доставка](examples/order-tracking-desktop.png)
+![Three order-tracking variants with shared data and a delivery delay toggle](examples/order-tracking-desktop.png)
 
-## Инсталиране
+## Installation
 
-Нужни са Node.js 22.20 или по-нов и Codex или Claude Code. Инсталирай P2P с командата за твоя инструмент. За целия работен процес добави и трите зависимости по-долу.
+You need Node.js 22.20 or later and either Codex or Claude Code. Install P2P using the command for your tool. For the full workflow, install the three dependencies below as well.
 
 ### Codex
 
@@ -14,7 +14,7 @@
 npx skills add dvem4e/prototype-2-product --skill p2p --agent codex --global
 ```
 
-В нов чат стартирай с `$p2p init`.
+Start a new chat and enter `$p2p init`.
 
 ### Claude Code
 
@@ -22,46 +22,46 @@ npx skills add dvem4e/prototype-2-product --skill p2p --agent codex --global
 npx skills add dvem4e/prototype-2-product --skill p2p --agent claude-code --global
 ```
 
-В нова сесия стартирай с `/p2p init`.
+Start a new session and enter `/p2p init`.
 
-### Зависимости
+### Dependencies
 
-1. **Impeccable** задава визуалната рамка на вариантите. В папката на проекта изпълни `npx impeccable install` за да го добавиш към инструмента си. [Инструкции за Impeccable](https://impeccable.style/docs).
-2. **Ponytail** помага за избор на най-малката реализация, която покрива задачата.
-   - В терминала за **Codex** изпълни `codex plugin marketplace add DietrichGebert/ponytail` и после `codex plugin add ponytail@ponytail`.
-   - В **Claude Code** изпълни `/plugin marketplace add DietrichGebert/ponytail` и после `/plugin install ponytail@ponytail`.
-   - [Инструкции за Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md).
-3. **Superpowers** се използва при планиране, проверка и интеграция.
-   - В **Codex** потърси **Superpowers** в **Plugins**. В Codex CLI използвай `/plugins`.
-   - В **Claude Code** изпълни `/plugin install superpowers@claude-plugins-official`.
-   - [Инструкции за Superpowers](https://github.com/obra/superpowers#installation).
+1. **Impeccable** helps the variants follow a shared visual direction. Run `npx impeccable install` from your project directory. [Impeccable installation guide](https://impeccable.style/docs).
+2. **Ponytail** helps you choose the simplest implementation that meets the brief.
+   - For **Codex**, run `codex plugin marketplace add DietrichGebert/ponytail` and then `codex plugin add ponytail@ponytail` in your terminal.
+   - In **Claude Code**, run `/plugin marketplace add DietrichGebert/ponytail` and then `/plugin install ponytail@ponytail`.
+   - [Ponytail installation guide](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md).
+3. **Superpowers** supports planning, verification, and integration.
+   - In **Codex**, look for **Superpowers** under **Plugins**. In the Codex CLI, use `/plugins`.
+   - In **Claude Code**, run `/plugin install superpowers@claude-plugins-official`.
+   - [Superpowers installation guide](https://github.com/obra/superpowers#installation).
 
-След инсталацията отвори нова сесия в проекта. При липсваща зависимост P2P посочва кое умение е нужно за текущия етап.
+After installation, open a new session in your project. If a dependency is missing, P2P tells you which skill the current stage needs.
 
-## Пример · проследяване на поръчка
+## Example · Order tracking
 
-Стартирай сценария в Codex.
+Start with this prompt in Codex.
 
 ```text
-$p2p init Три мобилни варианта за проследяване на поръчка в стила на проекта. Покажи очаквания час и как изглежда забавена доставка.
+$p2p init Create three mobile order-tracking variants in the project's existing style. Show the estimated arrival time and what customers see when a delivery is delayed.
 ```
 
-В Claude Code използвай същото задание с `/p2p init`.
+In Claude Code, use the same prompt with `/p2p init`.
 
-1. **Уточни заданието.** P2P потвърждава сценария, броя варианти и стила. При съществуващ проект проверява текущия екран и наличните данни.
-2. **Сравни вариантите.** И трите прототипа използват една и съща поръчка и едни и същи състояния. Превключи между „Навреме“ и „Забавена“ и виж къде най-бързо намираш статуса, часа и следващата стъпка.
-3. **Избери и доработи.** Напиши „Избирам Хронология. Покажи прогнозния час по-видимо.“
-4. **Одобри и планирай.** Напиши „Одобрявам. Подготви Markdown план за интеграция.“ Когато си готов да започнеш промените в проекта, напиши „Интегрирай по плана.“
+1. **Confirm the brief.** P2P confirms the scenario, number of variants, and visual direction. In an existing project, it checks the current screen and available data.
+2. **Compare the variants.** All three prototypes use the same order and delivery states. Switch between on-time and delayed delivery to see which layout makes the status, arrival time, and next step easiest to find.
+3. **Choose and refine.** Try “I choose the timeline. Make the estimated arrival time more prominent.”
+4. **Approve and plan.** Try “I approve this version. Prepare a Markdown integration plan.” When you're ready to make changes in the project, say “Implement the approved plan.”
 
-Отвори [HTML примера в GitHub](examples/order-tracking.html), изтегли файла и го отвори в браузър. Можеш да сменяш състоянието и да избираш вариант. Примерът е с тестови данни.
+Download the [standalone HTML demo](examples/order-tracking.html) and open it in your browser. You can change the delivery state and select a variant. The demo uses sample data and has a Bulgarian interface.
 
-<img src="examples/order-tracking-delay.png" width="360" alt="Мобилен изглед на варианта Статус на фокус при забавена доставка с обновен очакван час">
+<img src="examples/order-tracking-delay.png" width="360" alt="Mobile status-first variant showing a delayed delivery and an updated arrival time">
 
-## Още задания за начало
+## More prompts to try
 
-- **Филтри в каталог** · `/p2p init Два варианта за филтри в продуктов каталог. Използвай текущите компоненти и покажи как се изчистват избраните филтри на телефон.`
-- **Форма за резервация** · `$p2p init Три варианта за резервация на час. Следвай стила на проекта и покажи какво се случва, ако избраният час вече е зает.`
+- **Catalog filters** · `/p2p init Create two variants for product catalog filters. Reuse the current components and show how shoppers clear selected filters on mobile.`
+- **Appointment booking** · `$p2p init Create three appointment booking variants. Follow the project style and show what happens when the selected time slot becomes unavailable.`
 
-За да продължиш същата задача, използвай `$p2p` в Codex или `/p2p` в Claude Code.
+To resume the same task, use `$p2p` in Codex or `/p2p` in Claude Code.
 
-[Работен процес](skills/p2p/SKILL.md) · [Ръководство за интеграционния план](skills/p2p/references/integration-plan.md)
+[Skill workflow](skills/p2p/SKILL.md) · [Integration plan guide](skills/p2p/references/integration-plan.md)
